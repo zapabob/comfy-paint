@@ -15,9 +15,9 @@
     "dist:dir": "electron-builder --win --dir"
   },
   "devDependencies": {
-    "electron": "^33.4.11",
-    "electron-builder": "^25.1.8",
-    "esbuild": "^0.24.2"
+    "electron": "^42.11.16",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.1"
   },
   "dependencies": {
     "ws": "^8.23.2"
