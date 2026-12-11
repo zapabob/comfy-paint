@@ -60,6 +60,10 @@ tests/         node:test suite (57 tests)
 cdp-*.mjs      Dev helpers: drive the app over CDP to verify pen input & occluded compositing
 ```
 
+## Download
+
+Prebuilt Windows x64 binaries (NSIS installer + portable) are attached to the [v1.0.0 release](https://github.com/zapabob/comfy-paint/releases/tag/v1.0.0). They are not code-signed — SmartScreen shows a warning on first run ("More info → Run anyway").
+
 ## Status
 
-MIT licensed. Windows x64 first; macOS/Linux packaging is untested. Code signing is not configured (SmartScreen will warn on first run of the installer).
+MIT licensed. Windows x64 is the supported and verified platform. Cross-building from Windows: macOS targets require a Mac (`electron-builder` refuses on non-macOS hosts), and the Linux AppImage tool wants to execute a Linux `mksquashfs` binary directly — build on Linux/WSL instead. Code signing is not configured.
