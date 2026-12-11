@@ -1,0 +1,52 @@
+{
+  "name": "comfy-paint",
+  "productName": "ComfyPaint",
+  "version": "1.0.0",
+  "description": "Full painting studio (Krita/Clip Studio/ibisPaint-class) with ComfyUI-compatible node graph API and local LLM assistant",
+  "main": "build/main/main.js",
+  "author": "ComfyPaint Project",
+  "license": "MIT",
+  "scripts": {
+    "build:main": "node build.mjs",
+    "build:renderer": "node build.mjs renderer",
+    "start": "npm run build:main && electron .",
+    "test": "node --import ./tests/register-ts.mjs --test tests/",
+    "dist": "electron-builder --win nsis portable",
+    "dist:dir": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.2"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "esbuild@0.24.2": true
+  },
+  "build": {
+    "appId": "com.comfypaint.studio",
+    "productName": "ComfyPaint",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "ComfyPaint"
+    }
+  }
+}
